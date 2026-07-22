@@ -8,7 +8,7 @@ It turns a large design corpus into a practical decision system: clarify the pur
 
 HIG Driven is not an iOS skin, a Liquid Glass generator, a component library, a complete Apple API reference, or a claim of Apple certification.
 
-> Status: usable from GitHub and installed locally through the included CLI. The `hig-driven` package has not been published to the npm registry yet.
+> Status: published on npm as `hig-driven@0.1.0` and available from GitHub.
 
 ## Table of contents
 
@@ -244,7 +244,7 @@ node bin/hig-driven.mjs install --force
 
 ### npm registry installation
 
-The package metadata is ready for a public npm release. Once published, the intended user flow is:
+The package is available from the public npm registry. The intended user flow is:
 
 ```bash
 npm install hig-driven
@@ -255,16 +255,14 @@ The second command activates the skill in the user's Codex skills directory. Kee
 
 #### Maintainer publish
 
-The package name is currently reserved in this repository but is not yet published. A maintainer with access to the npm account can publish it with:
+For future releases, a maintainer with access to the npm account can publish a new version with:
 
 ```bash
 npm login
 npm publish --access public
 ```
 
-After the first release, users can use the two-line installation above. Future releases only require bumping the version and running `npm publish` again.
-
-Until then, use the GitHub installation workflow above.
+Future releases only require bumping the version and running `npm publish` again.
 
 ## Quick start
 
@@ -638,9 +636,14 @@ npm test
 node bin/hig-driven.mjs install --force
 ```
 
-### Why is `npm install hig-driven` not the primary instruction yet?
+### How do I install it from npm?
 
-The repository is packaged and tested, but the package still needs to be published from an authenticated npm account. The GitHub installation path works today; after publishing, `npm install hig-driven` becomes the shortest supported path.
+Install the published package and activate the skill with:
+
+```bash
+npm install hig-driven
+npx hig-driven install
+```
 
 ## Contributing
 
