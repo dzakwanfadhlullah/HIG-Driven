@@ -3,5 +3,6 @@ corpus/
 *.tgz
 *.log
 .tmp-e2e-*/
+.tmp-public-*/
 .e2e-path
 .DS_Store

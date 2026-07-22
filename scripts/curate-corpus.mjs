@@ -118,7 +118,7 @@ for (const entry of entries) {
 }
 
 const ledger = {
-  generated_at: new Date().toISOString(),
+  generated_at: manifest.generated_at,
   source_manifest: "corpus/manifest.json",
   reviewed_documents: entries.length,
   classification_totals: Object.fromEntries(Object.entries(totals).sort()),
