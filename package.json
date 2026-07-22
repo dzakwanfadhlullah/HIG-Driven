@@ -34,7 +34,9 @@
     "curate": "node scripts/curate-corpus.mjs",
     "verify": "node scripts/verify-corpus.mjs",
     "verify:skill": "node scripts/verify-skill.mjs",
-    "test": "npm run verify && npm run curate && npm run verify:skill && node bin/hig-driven.mjs doctor",
+    "test": "npm run verify:skill && node bin/hig-driven.mjs doctor",
+    "test:corpus": "npm run verify && npm run curate",
+    "test:all": "npm run test:corpus && npm test",
     "prepack": "npm run verify:skill"
   },
   "devDependencies": {
