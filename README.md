@@ -20,6 +20,7 @@ HIG Driven is not an iOS skin, a Liquid Glass generator, a component library, a 
 - [Quick start](#quick-start)
 - [Step-by-step workflows](#step-by-step-workflows)
 - [With and without HIG Driven](#with-and-without-hig-driven)
+- [Portfolio screenshot head-to-head](#portfolio-screenshot-head-to-head)
 - [Knowledge architecture](#knowledge-architecture)
 - [Corpus and curation](#corpus-and-curation)
 - [Repository structure](#repository-structure)
@@ -387,6 +388,80 @@ HIG Driven instead asks:
 - What happens when data is loading, missing, stale, offline, or wrong?
 - Can the task be completed with alternate inputs and assistive technology?
 - Does visual personality support the product rather than imitate Apple?
+
+### Portfolio screenshot head-to-head
+
+This is a visual comparison using the same portfolio brief and three implementations:
+
+1. HIG Driven.
+2. `ai-ui-design-skills:ui-ux-design-system`.
+3. GPT-5.6, medium reasoning, without a design skill.
+
+The screenshots are evidence of layout, content hierarchy, visual language, and visible form states. They do **not** by themselves prove keyboard behavior, semantic HTML, focus management, reduced motion, responsive reflow, link destinations, or runtime form behavior. Those require source and runtime verification.
+
+<details>
+<summary>1. HIG Driven</summary>
+
+<img src="docs/comparison/hig-driven.png" alt="Portfolio generated with HIG Driven" width="720">
+
+**Visible strengths:** the page connects problem, product, process, and contact; primary and secondary actions are differentiated; unavailable project and testimonial details are marked as placeholders; and the contact form visibly includes an error state.
+
+**Tradeoff:** the large headlines and strong white–black–purple section changes create personality, but several sections compete to be the visual anchor. The process section may receive more attention than the selected work.
+
+</details>
+
+<details>
+<summary>2. UI/UX Design System</summary>
+
+<img src="docs/comparison/ui-ux-design-system.png" alt="Portfolio generated with the UI UX design system skill" width="720">
+
+**Visible strengths:** the most systematic result of the three; spacing, card treatment, blue accent, form styling, and project rows are highly consistent and easy to scan. The contact area includes a visible success message.
+
+**Tradeoff:** the system is polished but leans toward a familiar premium SaaS pattern. Its consistency reduces visual risk, while also making the portfolio feel less distinctive than the other two results.
+
+</details>
+
+<details>
+<summary>3. No design skill</summary>
+
+<img src="docs/comparison/no-skill.png" alt="Portfolio generated without a design skill" width="720">
+
+**Visible strengths:** the strongest editorial personality; serif typography, warm surfaces, and the writing create a memorable point of view. The page still has a clear project, process, proof, and contact sequence.
+
+**Tradeoff:** the editorial treatment makes the large headlines the dominant experience. Supporting copy and metadata are comparatively quiet, and the screenshot does not show the explicit state coverage visible in the first two results.
+
+</details>
+
+#### Head-to-head reading
+
+| Dimension | HIG Driven | UI/UX Design System | No design skill |
+| --- | --- | --- | --- |
+| Primary contribution | Human outcome and product narrative | System consistency and scanability | Editorial personality and craft |
+| Information architecture | Problem → work → thinking → process → proof → contact | Work → about → process → proof → contact | Work → about → process → proof → contact |
+| Content integrity | Explicit placeholder and unverified-content treatment | Explicit placeholder treatment | Mostly restrained, but fewer visible state cues |
+| Action hierarchy | Clear work and conversation paths | Clear and consistently styled | Clear, with more editorial emphasis |
+| State evidence in screenshot | Contact error state | Contact success state | No visible form state |
+| Visual cohesion | Intentional but more segmented | Strongest system cohesion | Strongest distinctive art direction |
+| Main risk | Competing anchors and high section contrast | Generic premium-SaaS feel | Oversized editorial type and quiet supporting text |
+
+#### What this says about HIG Driven
+
+The first result represents the corpus as a **reasoning system**, not as an Apple visual skin. The visible signals are purpose-first copy, meaningful sequence, differentiated actions, honest placeholders, and attention to a non-happy form state. It deliberately avoids defaulting to Liquid Glass, iOS controls, or Apple-like decoration.
+
+The comparison does not establish that HIG Driven always produces the most attractive screenshot. The other two results are strong because the underlying model is capable and because the portfolio brief itself already requested responsive behavior, semantic HTML, accessibility, states, and no invented facts. That means the original prompt reduced the visible difference between conditions.
+
+For a fairer follow-up benchmark, keep the model, viewport, codebase, and brief constant, but remove implementation checklists such as accessibility, reduced motion, and state requirements from the baseline prompt. Then compare both screenshots **and** source/runtime evidence for:
+
+- purpose and orientation;
+- heading and reading order;
+- real link and button behavior;
+- keyboard and focus behavior;
+- loading, empty, error, and success states;
+- responsive reflow and text enlargement;
+- reduced-motion behavior;
+- content integrity and placeholder handling.
+
+The intended conclusion is not that HIG Driven wins a beauty contest. Its value is that it makes the agent explain and validate the decisions that make an interface understandable, adaptable, recoverable, and trustworthy.
 
 ## Knowledge architecture
 
