@@ -244,12 +244,25 @@ node bin/hig-driven.mjs install --force
 
 ### npm registry installation
 
-After the package is published to npm, the intended flow is:
+The package metadata is ready for a public npm release. Once published, the intended user flow is:
 
 ```bash
 npm install hig-driven
 npx hig-driven install
 ```
+
+The second command activates the skill in the user's Codex skills directory. Keeping activation explicit avoids an npm dependency install unexpectedly modifying a user's home directory.
+
+#### Maintainer publish
+
+The package name is currently reserved in this repository but is not yet published. A maintainer with access to the npm account can publish it with:
+
+```bash
+npm login
+npm publish --access public
+```
+
+After the first release, users can use the two-line installation above. Future releases only require bumping the version and running `npm publish` again.
 
 Until then, use the GitHub installation workflow above.
 
@@ -627,7 +640,7 @@ node bin/hig-driven.mjs install --force
 
 ### Why is `npm install hig-driven` not the primary instruction yet?
 
-The repository is packaged and tested, but the package has not been published to the npm registry. The GitHub installation path works today.
+The repository is packaged and tested, but the package still needs to be published from an authenticated npm account. The GitHub installation path works today; after publishing, `npm install hig-driven` becomes the shortest supported path.
 
 ## Contributing
 

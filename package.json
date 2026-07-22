@@ -4,6 +4,12 @@
   "description": "Human-driven, Apple-inspired design copilot skill for planning, building, refactoring, and auditing interfaces.",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dzakwanfadhlullah/HIG-Driven.git"
