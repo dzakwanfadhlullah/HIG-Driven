@@ -1,0 +1,46 @@
+{
+  "name": "hig-driven",
+  "version": "0.1.0",
+  "description": "Human-driven, Apple-inspired design copilot skill for planning, building, refactoring, and auditing interfaces.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dzakwanfadhlullah/HIG-Driven.git"
+  },
+  "homepage": "https://github.com/dzakwanfadhlullah/HIG-Driven#readme",
+  "bugs": {
+    "url": "https://github.com/dzakwanfadhlullah/HIG-Driven/issues"
+  },
+  "keywords": [
+    "codex-skill",
+    "design",
+    "human-interface-guidelines",
+    "ui",
+    "ux",
+    "accessibility",
+    "apple-inspired"
+  ],
+  "bin": {
+    "hig-driven": "bin/hig-driven.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/hig-driven/",
+    "README.md"
+  ],
+  "scripts": {
+    "sync": "node scripts/sync-apple-sources.mjs",
+    "curate": "node scripts/curate-corpus.mjs",
+    "verify": "node scripts/verify-corpus.mjs",
+    "verify:skill": "node scripts/verify-skill.mjs",
+    "test": "npm run verify && npm run curate && npm run verify:skill && node bin/hig-driven.mjs doctor",
+    "prepack": "npm run verify:skill"
+  },
+  "devDependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "linkedom": "^0.18.12",
+    "p-limit": "^7.1.1",
+    "turndown": "^7.2.0"
+  }
+}
