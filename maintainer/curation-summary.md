@@ -4,9 +4,17 @@ Reviewed: 197 documents
 
 | Disposition and category | Documents |
 | --- | ---: |
-| conditional:apple-platform | 30 |
-| conditional:apple-technology | 29 |
-| conditional:specialized | 32 |
+| conditional:apple-platform | 8 |
+| conditional:apple-technology | 1 |
+| conditional:collaboration | 4 |
+| conditional:input-adaptation | 15 |
+| conditional:intelligent-feature | 2 |
+| conditional:media-spatial | 11 |
+| conditional:sensitive-domain | 9 |
+| conditional:specialized | 2 |
+| conditional:specialized-component | 22 |
+| conditional:system-surface | 10 |
+| conditional:trust-and-commerce | 7 |
 | core:design-session | 7 |
 | core:foundation | 17 |
 | exclude:catalog | 1 |

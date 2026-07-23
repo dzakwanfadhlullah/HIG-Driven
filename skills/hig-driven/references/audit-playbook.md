@@ -4,7 +4,16 @@ Audit user outcomes and behavior before aesthetics.
 
 ## Evidence pass
 
-Identify the artifact inspected, viewport/platform, available states, and anything not observable. Do not report a missing behavior as a fact when the evidence cannot show it; label it “verify.”
+Identify the artifact inspected, viewport/platform, available states, evidence level, and anything not observable. Do not report a missing behavior as a fact when the evidence cannot show it; label it **Verify**.
+
+Begin the report with:
+
+```md
+Scope: [surface, flow, or files]
+Evidence: [source | render | DOM/a11y tree | runtime | real environment]
+Available states: [list]
+Evidence limits: [unobserved behavior or environment]
+```
 
 ## Audit order
 
@@ -90,4 +99,4 @@ Combine findings with one root cause. Do not list the same hierarchy issue separ
 
 Lead with a one-paragraph verdict. Then list Blockers and High-impact findings, followed by Medium and Polish. End with a short prioritized action plan and verification checklist.
 
-If no material issue exists, say so and identify what was verified. Do not manufacture findings to fill categories.
+If no material issue exists, say so and identify what was verified. Do not manufacture findings to fill categories. End with the smallest ordered action plan and a verification receipt.

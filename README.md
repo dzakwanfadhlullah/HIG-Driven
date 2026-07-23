@@ -8,7 +8,7 @@ It turns a large design corpus into a practical decision system: clarify the pur
 
 HIG Driven is not an iOS skin, a Liquid Glass generator, a component library, a complete Apple API reference, or a claim of Apple certification.
 
-> Status: published on npm as `hig-driven@0.1.0` and available from GitHub.
+> Status: release candidate `hig-driven@0.2.0`; the repository includes the upgraded runtime bundle and end-to-end package checks.
 
 ## Table of contents
 
@@ -66,6 +66,8 @@ HIG Driven can help an agent:
 - implement or refactor within an existing codebase;
 - audit a design or implementation using severity-ranked findings;
 - connect important recommendations to official Apple sources.
+- reason about AI, account, payment, identity, system-surface, collaboration, media, spatial, health, and other risk-sensitive flows only when relevant;
+- distinguish verified facts, assumptions, unknowns, and evidence limits before making a recommendation.
 
 ## How it works
 
@@ -361,13 +363,15 @@ The comparison below describes the workflow HIG Driven is designed to encourage.
 | Information architecture | Often implicit | Explicitly inventories, groups, and prioritizes tasks/content |
 | Navigation | May mix important actions with destinations | Separates navigation, actions, selection, and disclosure |
 | Action hierarchy | May style several actions as equally primary | Identifies primary, secondary, contextual, and destructive actions |
-| States | May cover only the happy path | Requires loading, empty, partial, success, error, offline, permission, and recovery states |
+| States | May cover only the happy path | Inventories applicable loading, empty, partial, success, error, offline, permission, and recovery states |
 | Agency | May add confirmation dialogs indiscriminately | Prefers cancellation, undo, preserved work, and proportionate safeguards |
 | Accessibility | May appear as a final checklist | Influences structure, component choice, labels, focus, input, contrast, and motion |
 | Web behavior | May simulate native-app patterns | Preserves semantic HTML, URLs, browser history, keyboard, and focus behavior |
 | Audit output | May provide broad aesthetic opinions | Uses evidence, severity, user impact, concrete fixes, and acceptance criteria |
 | Sources | Recommendations may be unattributed | Links narrow, relevant official Apple sources when applicable |
 | Verification | May say a page is complete after source edits | Distinguishes source, rendered, and runtime verification |
+
+HIG Driven is deliberately evidence-aware: a screenshot cannot prove keyboard behavior, route resolution, focus management, or recovery. Those items are reported as **Verify** until the relevant artifact or runtime state is exercised.
 
 ### Illustrative difference
 
@@ -478,6 +482,18 @@ The runtime skill is intentionally small and uses progressive disclosure.
 | `content-ux-writing.md` | Voice, tone, labels, empty states, errors, permissions |
 | `web-translation.md` | Semantic HTML, focus, responsive behavior, browser conventions |
 | `apple-platforms.md` | iOS, iPadOS, macOS, watchOS, tvOS, visionOS adaptation |
+| `platform-touch-desktop.md` | iOS, iPadOS, and macOS differences in input, windowing, navigation, and density |
+| `platform-wearable-spatial.md` | watchOS, tvOS, and visionOS focus, glanceability, comfort, and exit behavior |
+| `ai-intelligent-features.md` | AI value, transparency, uncertainty, privacy, agency, and model failure |
+| `accounts-commerce-trust.md` | Account lifecycle, sign-in, purchase, payment, identity, and recovery |
+| `input-and-adaptation.md` | Touch, keyboard, pointer, stylus, voice, gaze, remote, controller, and alternate input |
+| `system-surfaces.md` | Widgets, Live Activities, notifications, shortcuts, App Clips, and glanceable status |
+| `collaboration-sharing.md` | Shared context, roles, permissions, conflicts, and synchronized state |
+| `media-spatial.md` | Audio, video, capture, AR, immersive, spatial, and comfort behavior |
+| `sensitive-domains.md` | Health, research, home, location, identity, and safety-sensitive integrations |
+| `specialized-components.md` | Less-common controls, panels, selection patterns, status, and data display |
+| `use-case-playbooks.md` | Marketing, SaaS, commerce, AI, and creation-tool lenses |
+| `verification-protocol.md` | Evidence ladder, interaction checks, state applicability, adaptation, and verification receipt |
 | `audit-playbook.md` | Evidence collection, severity, findings, quality gates |
 | `source-index.md` | Provenance and links to official Apple sources |
 
@@ -485,7 +501,7 @@ The main [`SKILL.md`](skills/hig-driven/SKILL.md) contains routing and workflow 
 
 ## Corpus and curation
 
-HIG Driven was created from a local research corpus of **197 documents**, including **176 Human Interface Guidelines pages**, official design pages, and selected WWDC design transcripts.
+HIG Driven was created from a local research corpus of **197 documents**, including Human Interface Guidelines pages, official design pages, and selected WWDC design transcripts.
 
 Every document was processed through a curation ledger:
 
@@ -501,6 +517,7 @@ The full audit trail is available in:
 
 - [`maintainer/curation-summary.md`](maintainer/curation-summary.md)
 - [`maintainer/curation.json`](maintainer/curation.json)
+- [`maintainer/source-coverage.md`](maintainer/source-coverage.md)
 
 ### Why the raw corpus is not published
 
@@ -538,7 +555,7 @@ HIG-Driven/
 └── README.md
 ```
 
-The ignored `corpus/` directory exists only in the maintainer workspace after synchronization. It is not included in source control or package output.
+The repository also contains maintainer-only `evals/` cases, `tests/verify-evals.mjs`, and `tests/package-e2e.mjs`. The ignored `corpus/` directory exists only in the maintainer workspace after synchronization. It is not included in source control or package output.
 
 ## CLI reference
 
@@ -552,6 +569,12 @@ node bin/hig-driven.mjs --help
 
 ```bash
 node bin/hig-driven.mjs doctor
+```
+
+`doctor` validates every bundled reference, internal link, Unicode marker, and bundle digest. To verify that the active Codex installation has not drifted from the package:
+
+```bash
+node bin/hig-driven.mjs doctor --installed
 ```
 
 ### Print the bundled skill path
@@ -573,6 +596,8 @@ Options:
 --force                       Replace an existing hig-driven installation
 ```
 
+After installation, `doctor --installed` compares the active skill's content digest with the bundled package and reports drift instead of silently accepting a partial or stale copy.
+
 The CLI has zero runtime dependencies in the packed package.
 
 ## Validation and testing
@@ -586,8 +611,9 @@ npm test
 This runs:
 
 1. skill structure and internal-link verification;
-2. bundled-skill health checks;
-3. the provenance guard when a local corpus is available.
+2. the maintainer forward-test matrix and known broken-interface regression fixture;
+3. bundled-skill health checks;
+4. the provenance guard when a local corpus is available.
 
 This command works from a normal public clone without the private research corpus.
 
@@ -607,11 +633,22 @@ Run every public and corpus test with:
 npm run test:all
 ```
 
+The full command also performs an npm pack → consumer install → skill activation → installed doctor test. The forward-test cases are prompts and rubrics for model evaluation; they are intentionally kept out of the runtime package.
+
 ### Validate only the skill
 
 ```bash
 npm run verify:skill
 ```
+
+Check the freshness of official links when network access is available:
+
+```bash
+npm run verify:links
+npm run verify:links -- --strict
+```
+
+HTTP failures fail the command. Temporary network failures are reported as warnings unless `--strict` is used.
 
 ### Inspect the npm package
 
@@ -622,11 +659,11 @@ npm pack --dry-run
 Current package characteristics:
 
 - zero runtime dependencies;
-- 17 packed files;
-- approximately 26 KB packed and 78 KB unpacked;
+- runtime dependencies are not required by the installed skill;
 - raw corpus excluded;
 - installer overwrite protection;
-- Codex skill validation passing.
+- full reference reachability and curation coverage checks;
+- installed-bundle digest verification.
 
 ### Forward testing performed
 

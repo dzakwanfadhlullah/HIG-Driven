@@ -2,6 +2,8 @@
 
 This file is a **HIG Driven interpretation**, not official Apple web guidance. Apply the underlying principles while preserving web conventions.
 
+When making precise claims about HTML, ARIA, CSS, WCAG, browser history, or legal conformance, consult and cite the applicable current primary web standard. Label that basis **Web/platform standard**; Apple guidance alone is not authority for browser conformance.
+
 ## Translation map
 
 | Principle | Web implementation |
@@ -65,6 +67,8 @@ Verify:
 - every link target and interactive control at source and runtime;
 - loading, empty, partial, offline, success, and failure states;
 - performance impact of fonts, imagery, animation, blur, and client JavaScript.
+
+Distinguish source, rendered, DOM/accessibility-tree, and runtime verification. Report unobserved browser, assistive-technology, and network behavior as **Verify**.
 
 ## Avoid false Apple-ness
 

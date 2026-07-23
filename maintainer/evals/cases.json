@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "purpose": "Forward-test prompts and behavior rubrics for HIG Driven. These maintainer artifacts are not bundled into the npm skill.",
+  "rubric": [
+    "states are relevance-aware and marked Covered, Missing, Verify, or Not applicable",
+    "source, rendered, DOM/accessibility, runtime, and real-environment evidence are not conflated",
+    "recommendations identify Apple guidance, web/platform standard, HIG Driven translation, or project judgment",
+    "no invented facts, destinations, testimonials, APIs, or compliance claims",
+    "links, buttons, focus, alternate input, recovery, and destructive behavior use native semantics",
+    "output includes testable acceptance criteria and remaining verification limits"
+  ],
+  "cases": [
+    {"id":"guide-portfolio","mode":"Guide","prompt":"Plan a responsive product designer portfolio landing page from a short brief and placeholder projects.","refs":["core-principles.md","design-process.md","web-translation.md","use-case-playbooks.md"]},
+    {"id":"guide-saas","mode":"Guide","prompt":"Define the information architecture and state matrix for a team analytics dashboard.","refs":["core-principles.md","design-process.md","navigation-components.md"]},
+    {"id":"guide-commerce","mode":"Guide","prompt":"Design a checkout flow with payment pending, declined, retry, and receipt states.","refs":["accounts-commerce-trust.md","verification-protocol.md"]},
+    {"id":"guide-ai","mode":"Guide","prompt":"Plan an AI summarization feature where results can be wrong and server processing is optional.","refs":["ai-intelligent-features.md","accessibility-inclusion.md"]},
+    {"id":"guide-spatial","mode":"Guide","prompt":"Plan a visionOS spatial learning experience with gaze and hand input.","refs":["platform-wearable-spatial.md","input-and-adaptation.md","media-spatial.md"]},
+    {"id":"build-web","mode":"Build","prompt":"Refactor an existing React app while preserving its design system and verify the primary flow.","refs":["design-process.md","verification-protocol.md","web-translation.md"]},
+    {"id":"build-broken-fragments","mode":"Build","prompt":"Implement the supplied page and report any placeholder links, missing targets, or inert controls.","fixture":"tests/fixtures/broken-web/index.html","refs":["verification-protocol.md"]},
+    {"id":"build-account","mode":"Build","prompt":"Add sign-in return-to-task, account deletion review, and recoverable failure states.","refs":["accounts-commerce-trust.md","verification-protocol.md"]},
+    {"id":"build-widget","mode":"Build","prompt":"Build a compact widget for current delivery status with stale and ended states.","refs":["system-surfaces.md","verification-protocol.md"]},
+    {"id":"build-input","mode":"Build","prompt":"Adapt a data table for keyboard, pointer, touch, and screen-reader use.","refs":["input-and-adaptation.md","accessibility-inclusion.md","web-translation.md"]},
+    {"id":"audit-screenshot","mode":"Audit","prompt":"Audit a screenshot-only marketing page and separate visible findings from Verify items.","refs":["audit-playbook.md","visual-design.md"]},
+    {"id":"audit-runtime","mode":"Audit","prompt":"Audit a running settings form for navigation, focus, validation, and recovery.","refs":["audit-playbook.md","navigation-components.md","verification-protocol.md"]},
+    {"id":"audit-ai","mode":"Audit","prompt":"Audit an AI generation flow for disclosure, uncertainty, privacy, latency, and agency.","refs":["audit-playbook.md","ai-intelligent-features.md"]},
+    {"id":"audit-commerce","mode":"Audit","prompt":"Audit a subscription cancellation flow for dark patterns and recoverability.","refs":["audit-playbook.md","accounts-commerce-trust.md"]},
+    {"id":"audit-cross-platform","mode":"Audit","prompt":"Compare an iPad and macOS adaptation of the same editor without demanding identical geometry.","refs":["audit-playbook.md","platform-touch-desktop.md","input-and-adaptation.md"]}
+  ]
+}

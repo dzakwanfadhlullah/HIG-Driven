@@ -1,6 +1,6 @@
 {
   "name": "hig-driven",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Human-driven, Apple-inspired design copilot skill for planning, building, refactoring, and auditing interfaces.",
   "type": "module",
   "license": "MIT",
@@ -40,9 +40,12 @@
     "curate": "node scripts/curate-corpus.mjs",
     "verify": "node scripts/verify-corpus.mjs",
     "verify:skill": "node scripts/verify-skill.mjs",
-    "test": "npm run verify:skill && node bin/hig-driven.mjs doctor",
+    "verify:links": "node scripts/verify-source-links.mjs",
+    "test": "npm run verify:skill && npm run test:evals && node bin/hig-driven.mjs doctor",
+    "test:evals": "node tests/verify-evals.mjs",
+    "test:e2e": "node tests/package-e2e.mjs",
     "test:corpus": "npm run verify && npm run curate",
-    "test:all": "npm run test:corpus && npm test",
+    "test:all": "npm run test:corpus && npm test && npm run test:e2e",
     "prepack": "npm run verify:skill"
   },
   "devDependencies": {

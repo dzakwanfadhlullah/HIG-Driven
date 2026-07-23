@@ -60,6 +60,8 @@ Confirm that:
 - material effects preserve contrast and performance;
 - visual personality supports the intended emotion and task.
 
+For charts, gauges, ratings, and other data displays, state the question, unit, time range, data quality, uncertainty, and text alternative before choosing a visual form. Do not imply precision that the data cannot support.
+
 ## Sources
 
 - [Layout](https://developer.apple.com/design/human-interface-guidelines/layout)

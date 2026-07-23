@@ -9,11 +9,11 @@ Write a short brief:
 - person and context;
 - primary job and success condition;
 - product purpose;
-- constraints and risks;
+- constraints, stakes, and risks;
 - intended feeling;
 - target platform and input methods.
 
-Separate verified facts from assumptions. Do not invent research findings.
+Separate verified facts, assumptions, important unknowns, and evidence limits. Do not invent research findings. Name the risk level so state coverage and verification depth are proportional to consequence.
 
 ## 2. Build the information architecture
 
@@ -50,7 +50,7 @@ Cover at least:
 - destructive confirmation and recovery;
 - session expiration or interrupted work when relevant.
 
-For each transition define trigger, visible response, resulting state, recovery, and focus/context destination.
+For each transition define trigger, visible response, resulting state, recovery, and focus/context destination. Mark each candidate state Covered, Missing, Verify, or Not applicable; explain why a high-risk state is not applicable.
 
 ## 5. Prototype hierarchy before decoration
 

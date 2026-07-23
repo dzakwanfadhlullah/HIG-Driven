@@ -1,4 +1,4 @@
 interface:
   display_name: "HIG Driven"
-  short_description: "Human-driven Apple-inspired interface design"
-  default_prompt: "Use $hig-driven to plan, build, or audit this interface with human-centered Apple design principles."
+  short_description: "Plan, build, and audit HIG-driven interfaces"
+  default_prompt: "Use $hig-driven to choose Guide, Build, or Audit mode, apply the relevant HIG-derived principles, and report evidence limits."

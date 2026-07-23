@@ -66,6 +66,15 @@ HIG Driven is unofficial and is not affiliated with or endorsed by Apple Inc. It
 - [Icon Composer](https://developer.apple.com/icon-composer/)
 - [Apple Design Awards](https://developer.apple.com/design/awards/)
 
+## Conditional domains
+
+- [Generative AI](https://developer.apple.com/design/human-interface-guidelines/generative-ai) · [Machine learning](https://developer.apple.com/design/human-interface-guidelines/machine-learning)
+- [Managing accounts](https://developer.apple.com/design/human-interface-guidelines/managing-accounts) · [Sign in with Apple](https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple) · [Apple Pay](https://developer.apple.com/design/human-interface-guidelines/apple-pay) · [In-app purchase](https://developer.apple.com/design/human-interface-guidelines/in-app-purchase) · [Wallet](https://developer.apple.com/design/human-interface-guidelines/wallet)
+- [Widgets](https://developer.apple.com/design/human-interface-guidelines/widgets) · [Live Activities](https://developer.apple.com/design/human-interface-guidelines/live-activities) · [App Shortcuts](https://developer.apple.com/design/human-interface-guidelines/app-shortcuts) · [Notifications](https://developer.apple.com/design/human-interface-guidelines/notifications)
+- [Collaboration and sharing](https://developer.apple.com/design/human-interface-guidelines/collaboration-and-sharing) · [SharePlay](https://developer.apple.com/design/human-interface-guidelines/shareplay) · [iCloud](https://developer.apple.com/design/human-interface-guidelines/icloud)
+- [Playing audio](https://developer.apple.com/design/human-interface-guidelines/playing-audio) · [Playing video](https://developer.apple.com/design/human-interface-guidelines/playing-video) · [Augmented reality](https://developer.apple.com/design/human-interface-guidelines/augmented-reality) · [Immersive experiences](https://developer.apple.com/design/human-interface-guidelines/immersive-experiences)
+- [HealthKit](https://developer.apple.com/design/human-interface-guidelines/healthkit) · [ResearchKit](https://developer.apple.com/design/human-interface-guidelines/researchkit) · [CareKit](https://developer.apple.com/design/human-interface-guidelines/carekit) · [HomeKit](https://developer.apple.com/design/human-interface-guidelines/homekit)
+
 ## Interpretation rule
 
 When citing a recommendation, link to the narrowest relevant official source. Label semantic HTML, ARIA, CSS preference queries, browser history, and other web-specific prescriptions as HIG Driven translations unless another authoritative web standard is explicitly consulted.
